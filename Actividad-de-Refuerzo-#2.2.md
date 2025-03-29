@@ -41,7 +41,6 @@
 - Todos los dispositivos usan IPs estáticas.
 - No se simula NAT, firewall ni cifrado.
 - Los servidores IA están en una red separada, simulando Internet.
-- Se asume una red estable y sin pérdida de paquetes.
 
 
 ## Resultados Esperados
