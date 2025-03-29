@@ -18,7 +18,7 @@
 
 ## Topología General
 
-![Imagen en Cisco Packet Tracer]()
+![Imagen en Cisco Packet Tracer](Recursos/Red simulada.png)
 
 
 ## Conexiones
@@ -49,7 +49,7 @@
 - Las tablets pueden comunicarse con el IoT Server a través de la red local.
 - Se demuestra la viabilidad de comunicación entre la Raspberry Pi (IoT Server) y los servidores IA
 
-![Imagen de comunicación HTTP]()
+![Imagen de comunicación HTTP](Recursos/Comunicacion HTTP.png)
 
 
 Simulación desarrollada con **Cisco Packet Tracer** para fines académicos.
