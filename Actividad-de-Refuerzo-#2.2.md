@@ -1,0 +1,1 @@
+# Diseño del Componente de Conectividad
