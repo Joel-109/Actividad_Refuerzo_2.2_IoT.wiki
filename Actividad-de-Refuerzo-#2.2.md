@@ -39,7 +39,36 @@ Se centra en el procesamiento del mensaje (voz) enviado de la raspberry pi, medi
 La topología identificada corresponde a la topología estrella, debido a que van a haber múltiples dispositivos terminales conectados con un enlace (inalámbrico) directo a un dispositivo intermedio, que corresponderá a la raspberry pi.
 
 
+# Protocolos Internet
+Protocolos de red relevantes para IoT
+En IoT se utilizan distintos protocolos dadas las especificaciones de cada sistema, en muchos casos es para optimizar los recursos usados en los dispositivos embebidos, los protocolos de IoT más relevantes actualmente son:
 
+- MQtt (Message Query Telemetry Protocol): Este es un protocolo ligero basado en publicación suscripción (pub/sub), siendo diseñado para dispositivos con recursos limitados y redes de bajo ancho de banda
+- CoAP (Constrained Application Protocol): Este es un protocolo web optimizado para dispositivos con capacidades limitadas, que a diferencia de HTTP, que utiliza TCP, este utiliza UDP con el modelo solicitud respuesta.
+- HTTP (Hypertext Transfer Protocol): Protocolo estándar para la web, pero no esta optimizado para reducir los recursos en dispositivos IoT, sin embargo es uno de los más utilizados, debido a su alta estandarización, y gran cantidad de librerías que lo soportan.
+- AMQP (Advanced Message Queuing Protocol): Este es un protocolo robusto para mensajería a nivel empresarial, sin embargo suele ser bastante pesado para dispositivos IoT
+- DDS (Data Distribution Service): protocolo de alto rendimiento para IoT industrial, pero es mucho más complejo que todos los otros protocolos, y no es tan liviano a comparación del protocolo MQTT
+
+Por que MQTT es adecuado para nuestra aplicación.
+MQTT es ideal para nuestro sistema de pedidos, en el que los dispositivos ESP32 se comunica con la raspberry pi central, esto se basa en los siguientes puntos:
+
+- Ligereza: Su bajo consumo de recursos es perfecto para la EP32,con la memoria y el procesamiento limitado que tienen.
+Modelo de publicación Suscripción: Permite que cada ESP32 publique eventos de pulsación de botones, y el raspberry Pi se suscriba para recibir notificaciones, facilitando escalabilidad, y comunicación entre los dispositivos
+- Confiabilidad: Los niveles de QoS aseguran la entrega de mensajes, que son cruciales para la interacción en tiempo real entre los dispositivos y poder ajustar la confiabilidad del protocolo y el rendimiento de este.
+- Comunicación Bidireccional Soporta mensajes de dispositivo a servidor y viceversa, lo que podría facilitar el control de los sensores, o mensajes de sincronización que deban ser enviados de el servidor a la ESP32
+
+## Implementación de MQTT
+
+- En Raspberry Pi: En la raspberry PI se planea Instalar Mosquitto, un broker MQtt de código abierto. [Introducción a MQTT - SparkFun Learn](https://learn.sparkfun.com/tutorials/introduction-to-mqtt/all).
+- En ESP32: Se emplea el IDE de Arduino con la biblioteca PubSubClient para conectar el ESP32 al broker, suscribirse a temas, como la acción de presionar un botón, y este publicara eventos de pulsación de botones.[Publicación y Suscripción MQTT con ESP32 - Random Nerd Tutorials](https://randomnerdtutorials.com/esp32-mqtt-publish-subscribe-arduino-ide/).
+- En la raspberry PI como cliente: En la raspberry PI también vamos a tener un MQTT client, que va a estar subscrito al evento de pulsación de botones, y va a iniciar la conexión a través de TCP con la ESP32, el cliente que la raspberry PI va a utilizar será [rumqttc](https://github.com/bytebeamio/rumqtt/tree/main/rumqttc). rumqttc
+
+## Protocolos adicionales
+
+Para complementar el sistema, se usarán otros protocolos según las necesidades específicas:
+
+Transmisión de Audio: Se empleara TCP (Transmission Control Protocol) Para la transferencia de audio en tiempo real entre el ESP32 y la raspberry PI, garantizando una entrega confiable, para que no hayan pérdidas de datos y continua, para que la ESP32 pueda ir reproduciendo el audio en tiempo real. 
+Comunicación con la nube: Se utilizara HTTP para enviar audio a servicios de IA a la nube y recibir respuestas tambien de Audio, o de texto, de servidores de IA en la nube, se utiliza HTTP ya que es el protocolo que está más estandarizado, lo que lo hace fácil de utilizar e integrar con servicios de IA en la nube que soportan este protocolo
 
 # Diseño del Componente de Conectividad
 
