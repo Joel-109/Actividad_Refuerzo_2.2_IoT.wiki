@@ -59,16 +59,17 @@ Modelo de publicación Suscripción: Permite que cada ESP32 publique eventos de 
 
 ## Implementación de MQTT
 
-- En Raspberry Pi: En la raspberry PI se planea Instalar Mosquitto, un broker MQtt de código abierto. [Introducción a MQTT - SparkFun Learn](https://learn.sparkfun.com/tutorials/introduction-to-mqtt/all).
-- En ESP32: Se emplea el IDE de Arduino con la biblioteca PubSubClient para conectar el ESP32 al broker, suscribirse a temas, como la acción de presionar un botón, y este publicara eventos de pulsación de botones.[Publicación y Suscripción MQTT con ESP32 - Random Nerd Tutorials](https://randomnerdtutorials.com/esp32-mqtt-publish-subscribe-arduino-ide/).
-- En la raspberry PI como cliente: En la raspberry PI también vamos a tener un MQTT client, que va a estar subscrito al evento de pulsación de botones, y va a iniciar la conexión a través de TCP con la ESP32, el cliente que la raspberry PI va a utilizar será [rumqttc](https://github.com/bytebeamio/rumqtt/tree/main/rumqttc). rumqttc
+- En Raspberry Pi: En la raspberry PI se planea Instalar Mosquitto, un broker MQtt de código abierto. [1]
+- En ESP32: Se emplea el IDE de Arduino con la biblioteca PubSubClient para conectar el ESP32 al broker, suscribirse a temas, como la acción de presionar un botón, y este publicara eventos de pulsación de botones[2].
+- En la raspberry PI como cliente: En la raspberry PI también vamos a tener un MQTT client, que va a estar subscrito al evento de pulsación de botones, y va a iniciar la conexión a través de TCP con la ESP32, el cliente que la raspberry PI va a utilizar será rumqttc [3].
 
 ## Protocolos adicionales
 
 Para complementar el sistema, se usarán otros protocolos según las necesidades específicas:
 
-Transmisión de Audio: Se empleara TCP (Transmission Control Protocol) Para la transferencia de audio en tiempo real entre el ESP32 y la raspberry PI, garantizando una entrega confiable, para que no hayan pérdidas de datos y continua, para que la ESP32 pueda ir reproduciendo el audio en tiempo real. 
-Comunicación con la nube: Se utilizara HTTP para enviar audio a servicios de IA a la nube y recibir respuestas tambien de Audio, o de texto, de servidores de IA en la nube, se utiliza HTTP ya que es el protocolo que está más estandarizado, lo que lo hace fácil de utilizar e integrar con servicios de IA en la nube que soportan este protocolo
+- Transmisión de Audio: Se empleara TCP (Transmission Control Protocol) Para la transferencia de audio en tiempo real entre el ESP32 y la raspberry PI, garantizando una entrega confiable, para que no hayan pérdidas de datos y continua, para que la ESP32 pueda ir reproduciendo el audio en tiempo real. 
+
+- Comunicación con la nube: Se utilizara HTTP para enviar audio a servicios de IA a la nube y recibir respuestas tambien de Audio, o de texto, de servidores de IA en la nube, se utiliza HTTP ya que es el protocolo que está más estandarizado, lo que lo hace fácil de utilizar e integrar con servicios de IA en la nube que soportan este protocolo
 
 # Diseño del Componente de Conectividad
 
@@ -128,3 +129,8 @@ Comunicación con la nube: Se utilizara HTTP para enviar audio a servicios de IA
 
 Simulación desarrollada con **Cisco Packet Tracer** para fines académicos.
 
+# Referencias
+
+[1. Introducción a MQTT - SparkFun Learn](https://learn.sparkfun.com/tutorials/introduction-to-mqtt/all).
+[2. Publicación y Suscripción MQTT con ESP32 - Random Nerd Tutorials](https://randomnerdtutorials.com/esp32-mqtt-publish-subscribe-arduino-ide/).
+[3. rumqttc](https://github.com/bytebeamio/rumqtt/tree/main/rumqttc)
